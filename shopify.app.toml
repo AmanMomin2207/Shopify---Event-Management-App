@@ -1,0 +1,32 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "4b1fcb19f0d2ce4cc0a22ab54d7e2ed4"
+name = "calendar-event ticketing"
+application_url = "https://scoring-relief-yeah-sec.trycloudflare.com"
+embedded = true
+handle = "calendar-event-ticketing"
+
+[build]
+include_config_on_deploy = true
+automatically_update_urls_on_dev = true
+
+[webhooks]
+api_version = "2025-07"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/uninstalled" ]
+  uri = "/webhooks/app/uninstalled"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/scopes_update" ]
+  uri = "/webhooks/app/scopes_update"
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = "write_products"
+
+[auth]
+redirect_urls = ["https://scoring-relief-yeah-sec.trycloudflare.com/auth/callback", "https://scoring-relief-yeah-sec.trycloudflare.com/auth/shopify/callback", "https://scoring-relief-yeah-sec.trycloudflare.com/api/auth/callback"]
+
+[pos]
+embedded = false
